@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install C build toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc make
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dev dependencies
+        run: uv sync --dev
+
+      - name: Lint Python files
+        run: uv run ruff check .
+
+      - name: Run C, Go, and Python verification suite
+        run: uv run pytest -v
