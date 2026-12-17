@@ -1,4 +1,4 @@
-![Modular root-cause verification blueprint](./docs/assets/hero.png)
+![security-rootcause-writeups overview](./docs/assets/hero.png)
 
 # Security root-cause writeups
 
